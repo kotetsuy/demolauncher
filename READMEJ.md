@@ -6,7 +6,7 @@ NucBox EVO X2 (Ryzen AI MAX+ 395 / Radeon 8060S) 上の各種 AI デモを、
 展示・デモ会場での運用を想定しており、次の 3 点を保証することが目的:
 
 1. **同時に 1 つのデモしか動かない** — デモ間でポートが重複しているため
-   （`:8000` は 4 デモ、`:8080` は 6 デモが取り合う）、起動前に必ず全デモを停止する
+   （`:8000` は 5 デモ、`:8080` は 6 デモが取り合う）、起動前に必ず全デモを停止する
 2. **「起動しました」が実態と一致する** — スクリプトを投げっぱなしにせず、
    各デモのヘルスチェック URL が応答するまで待ってからステータスを更新する
 3. **GUI から電源が落とせる** — 会場で端末を触らずに片付けられる
@@ -24,6 +24,7 @@ English versions: [`README.md`](./README.md) / [`TECHNICAL.md`](./TECHNICAL.md)
 | AIassistant | `~/AIassistant` | 8000, 8001, 8080 | `http://localhost:8000/status` | 600s |
 | LLaVA-NPU | `~/LLaVA-NPU` | 8080, 8081, 8082 | `http://localhost:8080/` | 120s |
 | RealtimeDepth | `~/RealtimeDepth` | 8000 | `http://localhost:8000/` | 180s |
+| yolodemo | `~/yolodemo` | 8000 | `http://127.0.0.1:8000/` | 600s |
 | EarthTourGuide | `~/EarthTourGuide` | 8000〜8003, 8080 | `http://localhost:8000/status` | 600s |
 | AIjukebox | `~/AIjukebox` | 1234, 8080, 8100, 8765, 50021 | `http://localhost:8765/` | 600s |
 | AIradio | `~/AIradio` | 1234, 8080, 8100, 8765, 50021 | `http://localhost:8765/` | 900s |
@@ -42,6 +43,11 @@ English versions: [`README.md`](./README.md) / [`TECHNICAL.md`](./TECHNICAL.md)
 > (`:1234`)、表示系 (`:8765`) を使う。`start_all.sh` の最後に立ち上がるのが表示系
 > なので、そこを起動完了の判定に使っている。`stop_all.sh` が docker コンテナも
 > 止めるため、`:50021` もデモ間できちんと解放される。
+
+> **yolodemo について**: `start_all.sh` が Chrome で `http://127.0.0.1:8000/` を開く。
+> ランチャーは Web 画面の応答を起動完了とみなす。GPU・NPU の検証とウォームアップは
+> その後も続く場合があるため、準備状況はデモ画面で確認する。ランチャーからは
+> 既定ポート 8000 を使用する。
 
 > **3dslam3 について**: `start_all.sh` が `/api/health` と ROCm・DA3 の
 > ウォームアップ完了を確認するため、正常終了を待ってから既定ブラウザで
@@ -153,7 +159,7 @@ GNOME のアプリ一覧から「Demo Launcher」を選んでもよい。デス�
 
 - **各デモのボタン** — 全デモを停止 → ポート解放を待つ → 対象を起動 → ready まで待機。
   同じボタンを 2 回押しても問題ない（自分自身も停止対象に含まれる）
-- **全て停止** — 8 デモすべてに `stop_all.sh` を流す。1 つ失敗しても残りは止め、
+- **全て停止** — 9 デモすべてに `stop_all.sh` を流す。1 つ失敗しても残りは止め、
   失敗したデモ名をまとめて表示する
 - **PC 電源オフ** — 確認ダイアログ → 全デモ停止 → `sudo -n shutdown -h now`
 

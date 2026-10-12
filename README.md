@@ -6,7 +6,7 @@ A flet desktop GUI that starts and stops the AI demos on the NucBox EVO X2
 Built for running demos at events, it guarantees three things:
 
 1. **Only one demo runs at a time** — the demos overlap heavily on ports
-   (`:8000` is contended by four demos and `:8080` by six), so every start
+   (`:8000` is contended by five demos and `:8080` by six), so every start
    stops all demos first
 2. **"Started" means it actually started** — instead of firing the script and
    forgetting it, the launcher polls each demo's health-check URL and only then
@@ -27,6 +27,7 @@ this design came out of, see [`BUG.md`](./BUG.md).
 | AIassistant | `~/AIassistant` | 8000, 8001, 8080 | `http://localhost:8000/status` | 600s |
 | LLaVA-NPU | `~/LLaVA-NPU` | 8080, 8081, 8082 | `http://localhost:8080/` | 120s |
 | RealtimeDepth | `~/RealtimeDepth` | 8000 | `http://localhost:8000/` | 180s |
+| yolodemo | `~/yolodemo` | 8000 | `http://127.0.0.1:8000/` | 600s |
 | EarthTourGuide | `~/EarthTourGuide` | 8000–8003, 8080 | `http://localhost:8000/status` | 600s |
 | AIjukebox | `~/AIjukebox` | 1234, 8080, 8100, 8765, 50021 | `http://localhost:8765/` | 600s |
 | AIradio | `~/AIradio` | 1234, 8080, 8100, 8765, 50021 | `http://localhost:8765/` | 900s |
@@ -47,6 +48,11 @@ only invokes those two shell scripts; it knows nothing about what the demos do.
 > `:8765` is the readiness check because it is the last thing `start_all.sh`
 > brings up. Their `stop_all.sh` stops the Docker container too, so `:50021`
 > really is released between demos.
+
+> **About yolodemo**: `start_all.sh` opens Chrome at `http://127.0.0.1:8000/`.
+> The launcher waits for the web page to respond; GPU/NPU validation and warmup
+> may continue afterward. Check their progress in the demo UI. Use the default
+> port 8000 when launching through this tool.
 
 > **About 3dslam3**: `start_all.sh` verifies `/api/health` and ROCm/DA3
 > warmup. The launcher waits for successful script completion, then opens
@@ -161,7 +167,7 @@ command via the desktop entry.
 - **Demo buttons** — stop every demo, wait for the ports to be released, start
   the target, then wait until it is ready. Pressing the same button twice is
   safe, because the target is included in the stop set
-- **全て停止 (Stop all)** — runs `stop_all.sh` for all eight demos. If one fails
+- **全て停止 (Stop all)** — runs `stop_all.sh` for all nine demos. If one fails
   the rest are still stopped, and the failures are reported together
 - **PC 電源オフ (Power off)** — confirmation dialog, stop all demos, then
   `sudo -n shutdown -h now`

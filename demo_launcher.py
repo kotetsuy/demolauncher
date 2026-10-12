@@ -58,6 +58,13 @@ DEMOS = {
         "ready_url": "http://localhost:8000/",
         "ready_timeout": 180,
     },
+    "yolodemo": {
+        "dir": HOME / "yolodemo",
+        "ports": [8000],
+        # Web 画面が応答したら起動完了。GPU/NPU の準備状況は画面で確認する。
+        "ready_url": "http://127.0.0.1:8000/",
+        "ready_timeout": 600,
+    },
     "EarthTourGuide": {
         "dir": HOME / "EarthTourGuide",
         "ports": [8000, 8001, 8002, 8003, 8080],
@@ -407,6 +414,7 @@ def main(page: ft.Page):
                 btn("AIassistant を起動",       make_start_handler("AIassistant"),      "#2e7d32", ft.Icons.PLAY_ARROW_ROUNDED, "AIassistant"),
                 btn("LLaVA-NPU を起動",     make_start_handler("LLaVA-NPU"),    "#1565c0", ft.Icons.PLAY_ARROW_ROUNDED, "LLaVA-NPU"),
                 btn("RealtimeDepth を起動", make_start_handler("RealtimeDepth"), "#6a1b9a", ft.Icons.PLAY_ARROW_ROUNDED, "RealtimeDepth"),
+                btn("yolodemo を起動",      make_start_handler("yolodemo"),      "#0277bd", ft.Icons.PLAY_ARROW_ROUNDED, "yolodemo"),
                 btn("EarthTourGuide を起動", make_start_handler("EarthTourGuide"), "#00838f", ft.Icons.PLAY_ARROW_ROUNDED, "EarthTourGuide"),
                 btn("AIjukebox を起動",     make_start_handler("AIjukebox"),     "#4527a0", ft.Icons.PLAY_ARROW_ROUNDED, "AIjukebox"),
                 btn("AIradio を起動",       make_start_handler("AIradio"),       "#ad1457", ft.Icons.PLAY_ARROW_ROUNDED, "AIradio"),
