@@ -32,6 +32,7 @@ this design came out of, see [`BUG.md`](./BUG.md).
 | AIjukebox | `~/AIjukebox` | 1234, 8080, 8100, 8765, 50021 | `http://localhost:8765/` | 600s |
 | AIradio | `~/AIradio` | 1234, 8080, 8100, 8765, 50021 | `http://localhost:8765/` | 900s |
 | AIreversi | `~/AIreversi` | 8000, 8081 | `http://localhost:8000/` | 360s |
+| AMDVA | `~/amd-video-analytics-framework` | 18558 | Successful script exit | 90s |
 | 3dslam3 | `~/3dslam3` | 8080 | Successful script exit (ROCm ready) | 210s |
 
 Each demo directory must contain `start_all.sh` and `stop_all.sh`. The launcher

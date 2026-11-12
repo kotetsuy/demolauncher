@@ -97,6 +97,12 @@ DEMOS = {
         "ready_url": "http://localhost:8000/",
         "ready_timeout": 360,
     },
+    "AMDVA": {
+        "dir": HOME / "amd-video-analytics-framework",
+        "ports": [18558],
+        "ready_url": None,
+        "ready_timeout": 90,
+    },
     "3dslam3": {
         "dir": HOME / "3dslam3",
         "ports": [8080],
@@ -419,6 +425,7 @@ def main(page: ft.Page):
                 btn("AIjukebox を起動",     make_start_handler("AIjukebox"),     "#4527a0", ft.Icons.PLAY_ARROW_ROUNDED, "AIjukebox"),
                 btn("AIradio を起動",       make_start_handler("AIradio"),       "#ad1457", ft.Icons.PLAY_ARROW_ROUNDED, "AIradio"),
                 btn("AIreversi を起動",     make_start_handler("AIreversi"),     "#37474f", ft.Icons.PLAY_ARROW_ROUNDED, "AIreversi"),
+                btn("AMDVA を起動",         make_start_handler("AMDVA"),         "#795548", ft.Icons.PLAY_ARROW_ROUNDED, "AMDVA"),
                 btn("3dslam3 を起動",       make_start_handler("3dslam3"),       "#00695c", ft.Icons.PLAY_ARROW_ROUNDED, "3dslam3"),
 
                 ft.Divider(color="#333355", height=24),

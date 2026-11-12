@@ -29,6 +29,7 @@ English versions: [`README.md`](./README.md) / [`TECHNICAL.md`](./TECHNICAL.md)
 | AIjukebox | `~/AIjukebox` | 1234, 8080, 8100, 8765, 50021 | `http://localhost:8765/` | 600s |
 | AIradio | `~/AIradio` | 1234, 8080, 8100, 8765, 50021 | `http://localhost:8765/` | 900s |
 | AIreversi | `~/AIreversi` | 8000, 8081 | `http://localhost:8000/` | 360s |
+| AMDVA | `~/amd-video-analytics-framework` | 18558 | 起動スクリプトの正常終了 | 90s |
 | 3dslam3 | `~/3dslam3` | 8080 | 起動スクリプトの正常終了（ROCm準備完了） | 210s |
 
 各デモのディレクトリに `start_all.sh` と `stop_all.sh` があることが前提。
