@@ -40,7 +40,7 @@ def acquire_single_instance() -> bool:
 DEMOS = {
     "AIassistant": {
         "dir": HOME / "AIassistant",
-        "ports": [8000, 8001, 8080],
+        "ports": [8000, 8001, 9931, 50021],
         "ready_url": "http://localhost:8000/status",
         "ready_timeout": 600,
     },
@@ -48,7 +48,7 @@ DEMOS = {
     # サイドカー (config.yaml の npu.port = 8082) で回すのでポートが 1 つ増える。
     "LLaVA-NPU": {
         "dir": HOME / "LLaVA-NPU",
-        "ports": [8080, 8081, 8082],
+        "ports": [8080, 8082, 9931],
         "ready_url": "http://localhost:8080/",
         "ready_timeout": 120,
     },
@@ -67,33 +67,33 @@ DEMOS = {
     },
     "EarthTourGuide": {
         "dir": HOME / "EarthTourGuide",
-        "ports": [8000, 8001, 8002, 8003, 8080],
+        "ports": [8000, 8001, 8002, 8003, 9931, 50021],
         # three-vrm の /status は llama ロード後に立つので起動完了の目安になる。
         "ready_url": "http://localhost:8000/status",
         "ready_timeout": 600,
     },
-    # AIjukebox / AIradio は構成が同じ（VOICEVOX docker :50021 / llama-server :8080 /
+    # AIjukebox / AIradio は構成が同じ（VOICEVOX docker :50021 / llama-server :9931 /
     # Icecast :8100 / Liquidsoap telnet :1234 / 表示系 :8765）。表示系は
     # start_all.sh の最後に立ち上がるので、ready 判定に使うのがちょうどよい。
     "AIjukebox": {
         "dir": HOME / "AIjukebox",
-        "ports": [1234, 8080, 8100, 8765, 50021],
+        "ports": [1234, 8100, 8765, 9931, 50021],
         "ready_url": "http://localhost:8765/",
         "ready_timeout": 600,
     },
     "AIradio": {
         "dir": HOME / "AIradio",
-        "ports": [1234, 8080, 8100, 8765, 50021],
+        "ports": [1234, 8100, 8765, 9931, 50021],
         # llama-server の待ち (600s) の後に BGM 生成とフィラー準備が入るぶん長め。
         "ready_url": "http://localhost:8765/",
         "ready_timeout": 900,
     },
-    # ゲームサーバ :8000 は数秒で応答する。Player B の llama-server (:8081) は
+    # ゲームサーバ :8000 は数秒で応答する。Player B の llama-server (:9931) は
     # 裏で読み込みが続くが、/health は起動直後に 503 を返してしまい ready 判定に
     # 使えないため、画面が出た時点を起動完了とみなす。
     "AIreversi": {
         "dir": HOME / "AIreversi",
-        "ports": [8000, 8081],
+        "ports": [8000, 9931],
         "ready_url": "http://localhost:8000/",
         "ready_timeout": 360,
     },
